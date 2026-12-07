@@ -1,24 +1,44 @@
+<p-dialog
+  header="Add user"
+  [modal]="true"
+  [visible]="visible()"
+  (visibleChange)="$event ? visible.set(true) : cerrar()"
+  [style]="{ width: '28rem' }"
+>
+  <form [formGroup]="formUsuario" (ngSubmit)="guardar()" class="form" novalidate>
+    <label for="name">Full name</label>
+    <input pInputText id="name" formControlName="name" autocomplete="name" />
+    @if (invalido('name')) {
+      <p-message severity="error" size="small" variant="simple">Name is required (min. 3 characters).</p-message>
+    }
 
-<p-dialog header="Edit Profile" (onHide)="cambioDialog()" [modal]="true" [(visible)]="Dvisible" [style]="{ width: '25rem' }">
-    <span class="p-text-secondary block mb-8">Update your information.</span>
-    <div class="flex items-center gap-4 mb-4">
-        <label for="username" class="font-semibold w-24">Username</label>
-        <input pInputText id="username" formControlName="name" class="flex-auto" autocomplete="off" />
+    <label for="email">Email</label>
+    <input pInputText id="email" type="email" formControlName="email" autocomplete="email" />
+    @if (invalido('email')) {
+      <p-message severity="error" size="small" variant="simple">Enter a valid email address.</p-message>
+    }
+
+    <label for="phone">Phone</label>
+    <input pInputText id="phone" type="tel" formControlName="phone" autocomplete="tel" />
+    @if (invalido('phone')) {
+      <p-message severity="error" size="small" variant="simple">Enter a valid phone number.</p-message>
+    }
+
+    <label for="street">Street address</label>
+    <input pInputText id="street" formControlName="street" autocomplete="address-line1" />
+    @if (invalido('street')) {
+      <p-message severity="error" size="small" variant="simple">Street is required.</p-message>
+    }
+
+    <label for="city">City</label>
+    <input pInputText id="city" formControlName="city" autocomplete="address-level2" />
+    @if (invalido('city')) {
+      <p-message severity="error" size="small" variant="simple">City is required.</p-message>
+    }
+
+    <div class="actions">
+      <p-button label="Cancel" severity="secondary" type="button" (onClick)="cerrar()" />
+      <p-button label="Save" type="submit" icon="pi pi-check" [loading]="guardando()" />
     </div>
-    <div class="flex items-center gap-4 mb-8">
-        <label for="email" class="font-semibold w-24">Email</label>
-        <input pInputText id="email" class="flex-auto" formControlName="email" autocomplete="off" />
-    </div>
-    <div class="flex items-center gap-4 mb-8">
-        <label for="email" class="font-semibold w-24">phone</label>
-        <input pInputNumber id="phone" formControlName="phone" class="flex-auto" autocomplete="off" />
-    </div>
-    <div class="flex items-center gap-4 mb-8">
-        <label for="email" class="font-semibold w-24">addres</label>
-        <input pInputText id="text" formControlName="address" class="flex-auto" autocomplete="off" />
-    </div>
-    <div class="flex justify-end gap-2">
-        <p-button label="Cancel" severity="secondary" (click)="Dvisible = false" />
-        <p-button label="Save" (click)="usuarioNuevo()" />
-    </div>
+  </form>
 </p-dialog>

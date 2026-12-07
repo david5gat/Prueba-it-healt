@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
 import { Routes } from '@angular/router';
-import { Usuario } from './features/component/usuario/usuario';
 
 export const routes: Routes = [
-    {path:'usuario',title:'usuario', component:Usuario},
-    {path:'**',component:Usuario}
+  {
+    path: '',
+    title: 'User Directory',
+    loadComponent: () => import('./features/component/usuario/usuario').then((m) => m.Usuario),
+  },
+  { path: '**', redirectTo: '' },
 ];

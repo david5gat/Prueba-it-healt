@@ -1,43 +1,76 @@
+<main class="page">
+  <header class="page-header">
+    <div>
+      <h1>User Directory</h1>
+      <p class="subtitle">Angular 20 · PrimeNG · REST API</p>
+    </div>
+    <p-button label="Add user" icon="pi pi-plus" (onClick)="dialogVisible.set(true)" />
+  </header>
 
-<input type="text" [(ngModel)]="valorId" style="width: 100%;" pInputText  />
-<button pButton (click)="buscarUsuario(valorId)">
-  <i class="pi pi-check"></i>
-  <span>Buscar Usuario por Id</span>
-</button>
+  <p-iconfield class="search">
+    <p-inputicon styleClass="pi pi-search" />
+    <input
+      pInputText
+      type="text"
+      placeholder="Search by name, email, city or id"
+      aria-label="Search users"
+      [ngModel]="busqueda()"
+      (ngModelChange)="busqueda.set($event)"
+    />
+  </p-iconfield>
 
-<br>
-<br>
-
-<button pButton (click)="dialogVisible= true">
-  <i class="pi pi-plus"></i>
-  <span>Agregar Usuario</span>
-</button>
-
-
-<div class="card">
-    <p-table 
-    [value]="usuarios" 
-    [tableStyle]="{ 'min-width': '50rem' }"
-    [paginator]="true"
-    [rows]="5">
-        <ng-template #header>
-            <tr>
-                <th>{{'nombre' | titlecase}}</th>
-                <th>{{'correo' | titlecase}}</th>
-                <th>{{'telefono' | titlecase}}</th>
-                <th>{{'dirreccion' | titlecase}}</th>
-            </tr>
-        </ng-template>
-        <ng-template #body let-usuario>
-            <tr>
-                <td>{{ usuario.name }}</td>
-                <td>{{ usuario.email }}</td>
-                <td>{{ usuario.phone }}</td>
-                <td>{{ usuario.address.street }}</td>
-            </tr>
-        </ng-template>
+  @if (cargando()) {
+    <div class="state"><p-progress-spinner ariaLabel="Loading users" /></div>
+  } @else if (error()) {
+    <div class="state">
+      <p-message severity="error">{{ error() }}</p-message>
+      <p-button label="Retry" icon="pi pi-refresh" severity="secondary" (onClick)="cargarUsuarios()" />
+    </div>
+  } @else {
+    <p-table
+      [value]="usuariosFiltrados()"
+      [paginator]="true"
+      [rows]="5"
+      [rowsPerPageOptions]="[5, 10, 20]"
+      [tableStyle]="{ 'min-width': '44rem' }"
+      dataKey="id"
+    >
+      <ng-template #header>
+        <tr>
+          <th pSortableColumn="id">ID <p-sortIcon field="id" /></th>
+          <th pSortableColumn="name">Name <p-sortIcon field="name" /></th>
+          <th pSortableColumn="email">Email <p-sortIcon field="email" /></th>
+          <th>Phone</th>
+          <th pSortableColumn="address.city">City <p-sortIcon field="address.city" /></th>
+          <th></th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-u>
+        <tr>
+          <td>{{ u.id }}</td>
+          <td>{{ u.name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.phone }}</td>
+          <td>{{ u.address.city }}</td>
+          <td>
+            <p-button
+              icon="pi pi-trash"
+              severity="danger"
+              [text]="true"
+              [rounded]="true"
+              [ariaLabel]="'Delete ' + u.name"
+              (onClick)="eliminarUsuario(u.id)"
+            />
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template #emptymessage>
+        <tr>
+          <td colspan="6">No users match "{{ busqueda() }}".</td>
+        </tr>
+      </ng-template>
     </p-table>
-</div>
+  }
 
-
-<app-form (Dnotvisible)="dialogVisible = $event" [Dvisible]="dialogVisible"></app-form>
+  <app-form [(visible)]="dialogVisible" (creado)="agregarUsuario($event)" />
+</main>

@@ -1,59 +1,55 @@
-# PruebaItHealt
+# User Directory — Angular 20 + PrimeNG
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.1.
+A small user-management app that consumes a REST API: list, search, sort, paginate, create and delete users, with validated forms and loading/error states.
 
-## Development server
+**🔗 Live demo:** https://david5gat.github.io/Prueba-it-healt/
 
-To start a local development server, run:
+![Screenshot](docs/screenshot.jpg)
 
-```bash
-ng serve
+## Features
+
+- **Users table** (PrimeNG `p-table`) with sorting, pagination and selectable page size
+- **Instant search** by name, email, city or exact ID (Angular **signals** + `computed`)
+- **Create user** in a modal with a **reactive form**: required fields, email and phone validation, inline error messages
+- **Delete user** from the table
+- **Loading spinner and error state** with a retry button
+- **Lazy-loaded** page component to keep the initial bundle small
+- **Unit tests** for the service, the component and the form (`HttpTestingController`)
+- **CI/CD:** GitHub Actions runs the tests and deploys to GitHub Pages on every push
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Framework | Angular 20 (standalone components, signals, new control flow `@if`) |
+| UI | PrimeNG 20 (Aura theme), PrimeIcons, SweetAlert2 |
+| HTTP | `HttpClient` + RxJS against [JSONPlaceholder](https://jsonplaceholder.typicode.com/users) |
+| Testing | Jasmine + Karma |
+| Deploy | GitHub Actions → GitHub Pages (static prerender) |
+
+> JSONPlaceholder is a fake API: it accepts `POST` requests and returns the created user, but does not store it. New users are kept in the app state until you reload the page.
+
+## Project structure
+
+```
+src/app/
+├── features/
+│   ├── component/usuario/   # Page: table, search, delete
+│   └── dialog/form/         # Modal with the reactive "add user" form
+├── interfaces/              # TypeScript models
+└── services/usuario.ts      # API calls
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Run locally
 
 ```bash
-ng generate component component-name
+npm install
+npm start          # http://localhost:4200
+npm test           # unit tests
+npm run build      # production build in dist/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Author
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**David** — Frontend developer (Angular · TypeScript), Bogotá, Colombia · Open to remote work
+GitHub: [@david5gat](https://github.com/david5gat)

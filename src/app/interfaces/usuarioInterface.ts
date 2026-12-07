@@ -1,5 +1,5 @@
 export interface UsuarioInterface {
-    id: number;
+  id: number;
   name: string;
   username: string;
   email: string;
@@ -20,4 +20,13 @@ export interface UsuarioInterface {
     catchPhrase: string;
     bs: string;
   };
+}
+
+/** Fields the "add user" form collects. */
+export interface NuevoUsuario {
+  name: string;
+  email: string;
+  phone: string;
+  street: string;
+  city: string;
 }

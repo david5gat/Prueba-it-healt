@@ -1,28 +1,39 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { UsuarioInterface } from '../interfaces/usuarioInterface';
-import { Usuario } from '../features/component/usuario/usuario';
-import { Observable, of } from 'rxjs';
-import { setMaxListeners } from 'events';
+import { Injectable, inject } from '@angular/core';
+import { Observable } from 'rxjs';
+import { NuevoUsuario, UsuarioInterface } from '../interfaces/usuarioInterface';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class UsuarioService {
-  constructor(private http : HttpClient){
+  private readonly http = inject(HttpClient);
+  private readonly url = 'https://jsonplaceholder.typicode.com/users';
 
+  getUsuarios(): Observable<UsuarioInterface[]> {
+    return this.http.get<UsuarioInterface[]>(this.url);
   }
 
-  url="https://jsonplaceholder.typicode.com/"
-
-  getUsuarios(): Observable<UsuarioInterface[]>{
-    return this.http.get<UsuarioInterface[]>(this.url+'users')
+  /**
+   * JSONPlaceholder accepts the POST and echoes it back with a new id,
+   * but does not persist it. The caller adds the returned user to its own list.
+   */
+  crearUsuario(nuevo: NuevoUsuario): Observable<UsuarioInterface> {
+    const body: Omit<UsuarioInterface, 'id'> = {
+      name: nuevo.name,
+      username: nuevo.email.split('@')[0],
+      email: nuevo.email,
+      phone: nuevo.phone,
+      website: '',
+      address: {
+        street: nuevo.street,
+        suite: '',
+        city: nuevo.city,
+        zipcode: '',
+        geo: { lat: '', lng: '' },
+      },
+      company: { name: '', catchPhrase: '', bs: '' },
+    };
+    return this.http.post<UsuarioInterface>(this.url, body);
   }
-
-  postUsuario(Usuario:UsuarioInterface){
-   return this.http.post<UsuarioInterface[]>(this.url+'user',Usuario).subscribe({
-    next : r=> console.log(r)
-   })
-  }
-
 }
